@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { contacts } from '../data/site'
+import { contacts, img } from '../data/site'
 
 const links = [['about', 'О студии'], ['services', 'Услуги'], ['works', 'Работы'], ['contacts', 'Контакты']]
 
@@ -21,8 +21,7 @@ export default function Header() {
   return (
     <header className={`hdr ${solid ? 'solid' : ''} ${open ? 'open' : ''}`}>
       <a className="brand" href="#top" onClick={() => setOpen(false)} aria-label="АссОль — на главную">
-        <span className="brand-name">АссОль</span>
-        <span className="brand-sub">студия штор и дизайна</span>
+        <img src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={1500} height={495} />
       </a>
       <nav className="nav" id="menu" aria-label="Основное меню">
         {links.map(([id, t], i) => (

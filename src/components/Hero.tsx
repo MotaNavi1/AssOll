@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
-        <img className="hero-logo" src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={730} height={370} />
+        <img className="hero-logo" src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={1500} height={495} />
         <h1>Шторы, которые делают дом уютным</h1>
         <p>Замеры, дизайн, пошив и установка. Рулонные и римские шторы, жалюзи, карнизы и ткани — в Вологде, на Ленинградской, 136.</p>
         <div className="hero-actions">

@@ -3,6 +3,7 @@ import { img } from '../data/site'
 
 const KEY = 'asol-splash-seen'
 const DAYS = 14
+const go = () => document.documentElement.classList.add('hero-go')
 
 function shouldShow() {
   try {
@@ -12,33 +13,40 @@ function shouldShow() {
   } catch { return true }
 }
 
-/** Заставка при первом заходе: проявляется логотип, затем «шторы» раздвигаются. Повторно — раз в 14 дней. */
+/**
+ * Заставка: логотип «пишется» слева направо, под ним вырастает тонкая линия,
+ * затем всё мягко растворяется и на главной по очереди появляются элементы.
+ * Показывается раз в 14 дней, пропускается нажатием.
+ */
 export default function Splash() {
   const [show] = useState(shouldShow)
-  const [phase, setPhase] = useState<'in' | 'open' | 'gone'>(show ? 'in' : 'gone')
+  const [phase, setPhase] = useState<'in' | 'out' | 'gone'>(show ? 'in' : 'gone')
 
   useEffect(() => {
-    if (!show) return
+    if (!show) { go(); return }
     document.body.style.overflow = 'hidden'
-    const t1 = setTimeout(() => setPhase('open'), 2600)
-    const t2 = setTimeout(() => setPhase('gone'), 3700)
+    const t1 = setTimeout(() => { setPhase('out'); go() }, 3000)
+    const t2 = setTimeout(() => setPhase('gone'), 3900)
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [show])
 
   useEffect(() => {
     if (phase === 'gone') {
       document.body.style.overflow = ''
+      go()
       try { localStorage.setItem(KEY, String(Date.now())) } catch { /* ignore */ }
     }
   }, [phase])
 
+  const skip = () => { if (phase === 'in') { setPhase('out'); go(); setTimeout(() => setPhase('gone'), 800) } }
+
   if (phase === 'gone') return null
   return (
-    <div className={`splash ${phase}`} onClick={() => setPhase('gone')} role="presentation">
-      <div className="splash-panel l" /><div className="splash-panel r" />
+    <div className={`splash ${phase}`} onClick={skip} role="presentation">
+      <div className="splash-glow" />
       <div className="splash-center">
-        <img src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={730} height={370} />
-        <p>Студия штор и дизайна</p>
+        <img className="splash-logo" src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={1500} height={495} />
+        <span className="splash-line" />
       </div>
       <span className="splash-skip">Нажмите, чтобы пропустить</span>
     </div>
