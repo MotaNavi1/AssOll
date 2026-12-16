@@ -61,3 +61,27 @@ export function useNarrow(max = 700) {
   }, [max])
   return n
 }
+
+export type Theme = 'light' | 'dark' | 'teal'
+const THEME_KEY = 'asol-theme'
+const themeColors: Record<Theme, string> = { light: '#ffffff', dark: '#0a1322', teal: '#f4fcfc' }
+const subs = new Set<() => void>()
+let current: Theme = (document.documentElement.dataset.theme as Theme) || 'light'
+
+export function setTheme(t: Theme) {
+  current = t
+  document.documentElement.dataset.theme = t
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[t])
+  try { localStorage.setItem(THEME_KEY, t) } catch { /* ignore */ }
+  subs.forEach((f) => f())
+}
+
+export function useTheme(): [Theme, (t: Theme) => void] {
+  const [t, setT] = useState<Theme>(current)
+  useEffect(() => {
+    const f = () => setT(current)
+    subs.add(f)
+    return () => { subs.delete(f) }
+  }, [])
+  return [t, setTheme]
+}

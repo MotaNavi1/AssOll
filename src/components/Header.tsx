@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { contacts, img } from '../data/site'
+import ThemeSwitch from './ThemeSwitch'
 
 const links = [['about', 'О студии'], ['services', 'Услуги'], ['works', 'Работы'], ['contacts', 'Контакты']]
 
@@ -29,9 +30,10 @@ export default function Header() {
         ))}
         <a className="btn btn-sm nav-call" href={contacts.phoneHref} style={{ ['--i' as string]: 4 }}>{contacts.phone}</a>
       </nav>
+      <div className="hdr-right"><ThemeSwitch />
       <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} onClick={() => setOpen(!open)}>
         <span /><span />
-      </button>
+      </button></div>
     </header>
   )
 }
