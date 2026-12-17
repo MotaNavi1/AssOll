@@ -1,24 +1,16 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { contacts, img } from '../data/site'
 import { ctl, fabrics } from '../curtainState'
-import { detectLite, useNarrow, useTheme } from '../hooks'
+import { detectLite } from '../hooks'
+import Logo from './Logo'
 
-const Curtain3D = lazy(() => import('./Curtain3D'))
+const CurtainScene = lazy(() => import('./CurtainScene'))
 
 export default function Hero() {
   const [lite] = useState(detectLite)
-  const narrow = useNarrow()
-  const [theme] = useTheme()
   const box = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [fabric, setFabric] = useState(ctl.fabric)
-  const [opened, setOpened] = useState(ctl.target > 0.5)
-
-  useEffect(() => {
-    const f = () => setOpened(ctl.target > 0.5)
-    ctl.listeners.add(f)
-    return () => { ctl.listeners.delete(f) }
-  }, [])
 
   useEffect(() => {
     if (lite || !box.current) return
@@ -30,7 +22,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
-        <img className="hero-logo" src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={1500} height={495} />
+        <Logo className="hero-logo" />
         <h1>Шторы, которые делают дом уютным</h1>
         <p>Замеры, дизайн, пошив и установка. Рулонные и римские шторы, жалюзи, карнизы и ткани — в Вологде, на Ленинградской, 136.</p>
         <div className="hero-actions">
@@ -40,38 +32,29 @@ export default function Hero() {
       </div>
 
       <div className="hero-stage" ref={box} data-par="0.05">
-        <div className="stage-canvas-box">
-          <div className="stage-glow" />
-          {lite ? (
-            <div className="stage-static">
-              <img src={img('sloped-window.webp')} alt="Шторы с подхватами, пошитые в студии «АссОль»" />
-            </div>
-          ) : (
-            <div className="stage-canvas">
-              <Suspense fallback={null}>
-                <Curtain3D active={visible} detail={narrow ? 'lo' : 'hi'} tone={theme === 'dark' ? 'dark' : 'light'} />
-              </Suspense>
-            </div>
-          )}
+        <div className="scene-wrap">
+          <div className="scene-box">
+            <img className="scene-img" src={img('scene-orig.webp')} width={970} height={812} alt="Бирюзовые бархатные шторы с золотыми подхватами и белый тюль на светлом окне" />
+            {!lite && <Suspense fallback={null}><CurtainScene active={visible} /></Suspense>}
+          </div>
           <a className="stage-card glass" href="#works" aria-label="Перейти к галерее работ">
             <img src={img('velvet-eyelets.webp')} alt="" loading="lazy" />
             <span>Наши работы <b aria-hidden="true">→</b></span>
           </a>
         </div>
         {!lite && (
-          <div className="stage-controls">
-            <div className="swatches glass" role="group" aria-label={`Цвет ткани: ${fabrics[fabric].name}`}>
-              {fabrics.map((f, i) => (
-                <button key={f.name} className="sw" style={{ background: f.chip }} aria-label={f.name} title={f.name} aria-pressed={fabric === i}
-                  onClick={() => { ctl.fabric = i; setFabric(i) }} />
-              ))}
+          <>
+            <div className="stage-controls">
+              <div className="swatches glass" role="group" aria-label={`Цвет ткани: ${fabrics[fabric].name}`}>
+                {fabrics.map((f, i) => (
+                  <button key={f.name} className="sw" style={{ background: f.chip }} aria-label={f.name} title={f.name} aria-pressed={fabric === i}
+                    onClick={() => { ctl.fabric = i; setFabric(i) }} />
+                ))}
+              </div>
             </div>
-            <button className="toggle-btn glass" onClick={() => ctl.setTarget(ctl.target > 0.5 ? 0 : 1)}>
-              {opened ? 'Сдвинуть шторы' : 'Раздвинуть шторы'}
-            </button>
-          </div>
+            <p className="stage-label">Выберите цвет ткани, проведите по шторам или потяните их к центру</p>
+          </>
         )}
-        {!lite && <p className="stage-label">Потяните шторы в стороны или выберите цвет ткани</p>}
       </div>
       <a className="phone-chip glass" href={contacts.phoneHref}>{contacts.phone}</a>
     </section>

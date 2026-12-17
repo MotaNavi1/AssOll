@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { img } from '../data/site'
+import Logo from './Logo'
 
 const KEY = 'asol-splash-seen'
 const DAYS = 14
@@ -45,7 +45,7 @@ export default function Splash() {
     <div className={`splash ${phase}`} onClick={skip} role="presentation">
       <div className="splash-glow" />
       <div className="splash-center">
-        <img className="splash-logo" src={img('logo.png')} alt="АссОль — студия штор и дизайна" width={1500} height={495} />
+        <Logo className="splash-logo" />
         <span className="splash-line" />
       </div>
       <span className="splash-skip">Нажмите, чтобы пропустить</span>

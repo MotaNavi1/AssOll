@@ -257,8 +257,18 @@ html[data-theme="dark"] .svc-info p{color:var(--ink)}
 .stage-controls{position:static;max-width:none;justify-content:center;margin-top:14px}
 .stage-label{position:static;transform:none;text-align:center;margin:10px 0 0;white-space:normal}
 @media (max-width:760px){.stage-canvas-box{height:min(56svh,470px);min-height:330px}}
-/* тёмная тема: логотип на светлой «плашке», чтобы подпись читалась */
-html[data-theme="dark"]{--logo-filter:none}
-html[data-theme="dark"] .hero-logo,html[data-theme="dark"] .brand img,html[data-theme="dark"] .splash-logo,html[data-theme="dark"] .ftr img{background:#f2f8fa;border-radius:16px;padding:8px 14px;box-sizing:content-box;box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
-html[data-theme="dark"] .brand img{padding:3px 8px;border-radius:10px}
-html[data-theme="dark"] .hero-logo{margin-left:-14px}
+
+/* интерактивная сцена со шторами */
+.scene-wrap{position:relative;width:100%;max-width:650px;margin:0 auto}
+.scene-box{position:relative;width:100%;aspect-ratio:970/812;border-radius:clamp(26px,4vw,46px);overflow:hidden;background:#e8f1f8;box-shadow:0 40px 80px -42px rgba(14,60,70,.5)}
+.scene-img,.scene-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-cv{opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}
+.scene-cv.ready{opacity:1}
+.scene-cv:active{cursor:grabbing}
+.scene-wrap .stage-card{left:3%;bottom:4%}
+html[data-theme="dark"] .scene-box{filter:brightness(.8) saturate(.95);box-shadow:0 40px 80px -42px #000}
+.stage-controls{margin-top:18px}
+.stage-label{max-width:46ch;margin:10px auto 0}
+.hero-stage{height:auto!important;min-height:0!important}
+
+.stage-label{display:block!important;font-size:13px;color:var(--muted);text-align:center}
